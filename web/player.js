@@ -89,7 +89,7 @@ function meter(state) {
   </div>`
 }
 
-function whenAnswering(state) {
+function whenAnswering(state, showMeter = true) {
   const q = state.question
   if (state.me.answered) {
     return `${heading('Ответ принят!')}<p class="pp-answer-slip">${escape(personalAnswer(state))}</p>
@@ -102,7 +102,7 @@ function whenAnswering(state) {
     : `<div class="pp-options">${q.options.map((option, i) =>
       `<button class="pp-option" data-pp-choice="${i}"><span class="pp-letter">${LETTERS[i] || (i + 1)}</span><span>${escape(option)}</span></button>`
     ).join('')}</div>${feedbackArea()}`
-  return `${heading(q.title, true)}${meter(state)}${fields}`
+  return `${heading(q.title, true)}${showMeter ? meter(state) : ''}${fields}`
 }
 
 function personalAnswer(state) {
@@ -115,7 +115,7 @@ function lobbyView(state) {
     <p class="pp-ready-total">${icon('group')} В игре <strong data-pp-players></strong></p>`
 }
 
-function revealView(state) {
+function revealView(state, { photoAnswer = false } = {}) {
   const q = currentQuestion(state.question)
   const points = Number(state.me.points) || 0
   const outcome = !state.me.answered ? 'skip' : points > 0 ? 'win' : 'lose'
@@ -127,8 +127,8 @@ function revealView(state) {
     </div></div>`
   const answer = q.answerText || q.options?.[q.correct] || ''
   const imagePath = photo(q.image)
-  if (q.round === 1 && imagePath && !q.context) {
-    return `${banner}<h2 class="pp-photo-answer">${escape(answer)}</h2>
+  if (imagePath && (photoAnswer || (q.round === 1 && !q.context))) {
+    return `${banner}${photoAnswer ? '<p class="pp-photo-label">Правильный ответ</p>' : ''}<h2 class="pp-photo-answer">${escape(answer)}</h2>
       <figure class="pp-media pp-cat-photo"><img src="${escape(imagePath)}" alt="${escape(q.imageAlt || 'Изображение из чата')}"></figure>`
   }
   const own = state.me.answered ? personalAnswer(state) : ''
@@ -492,3 +492,6 @@ export function initPlayer(root) {
   window.setInterval(updateClock, 160)
   refresh()
 }
+
+// The standalone game uses the same controls and verdicts, without starting live polling.
+export { avatar, escape, heading, icon, number, portraitPicker, revealView, whenAnswering, ANIMALS }

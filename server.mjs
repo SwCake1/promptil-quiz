@@ -1,3 +1,5 @@
+import { ingredient } from './web/answers.mjs';
+import { demoPage } from './game/demo-page.mjs';
 import http from 'node:http';
 import { loadDeck } from './game/deck.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
@@ -28,12 +30,6 @@ function cleanText(value, maxLength) {
   if (typeof value !== 'string') return '';
   const clean = value.replace(/[\u0000-\u001f\u007f]/gu, ' ').replace(/\s+/gu, ' ').trim();
   return [...clean].length <= maxLength ? clean : '';
-}
-
-function ingredient(text) {
-  return text.toLocaleLowerCase('ru').replace(/ё/g, 'е')
-    .replace(/^[\s«“„"(]+|[\s».!?,;:”")]+$/gu, '').trim()
-    .replace(/^(?:пирог\s+)?со?\s+/u, '').trim();
 }
 
 export function newMatch(deck) {
@@ -387,6 +383,7 @@ export function createQuizServer({game, lanHost, webDir, qrSvg}) {
         return sendJSON(game.join(data));
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new GameError(405, 'Метод недоступен.');
+      if (path === '/demo' || path === '/demo/') return send('text/html; charset=utf-8', demoPage());
       if (path === '/qr.svg') return send('image/svg+xml', qrSvg(joinUrl));
       if (['/', '/play', '/screen', '/host', '/index.html'].includes(path)) {
         if (path === '/host') checkHost(req);
