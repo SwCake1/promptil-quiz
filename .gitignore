@@ -1,0 +1,25 @@
+.quiz-state.json
+.quiz-state.json.tmp
+.quiz-rehearsal.json*
+.vercel/
+.quiz-cloud/
+node_modules/
+Пульт Vercel.webloc
+
+# Private research, host shortcuts and local sessions
+.env*
+*.webloc
+.quiz-*
+README.local.md
+collection.*
+round-*.*
+sources.md
+moderation.html
+review.*
+scripts/
+.impeccable/
+PRODUCT.md
+DESIGN.md
+Бриф квиза.md
+.DS_Store
+web/media/matrix-cat-portrait.webp

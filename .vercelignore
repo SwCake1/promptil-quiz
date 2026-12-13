@@ -1,0 +1,11 @@
+*
+!api/
+!api/**
+!web/
+!web/**
+!game/
+!game/**
+!server.mjs
+!package.json
+!package-lock.json
+!vercel.json
